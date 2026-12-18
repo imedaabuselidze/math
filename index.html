@@ -114,17 +114,17 @@ body.playing{overflow:hidden}
   <h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17L17 3l4 4L7 21z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/></svg>გამოცდები და ოლიმპიადა</h2>
   <div class="grid">
     <details class="card">
-      <summary><span class="ic blue"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/><path d="M22 9v6"/></svg></span><span class="tx"><h3>ეროვნულის იმიტირებული გამოცდა <span class="badge date">13 დეკემბერი</span></h3><span class="ds">ტესტები, პასუხები და შედეგები</span></span><i class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></i></summary>
+      <summary><span class="ic blue"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/><path d="M22 9v6"/></svg></span><span class="tx"><h3>ეროვნულის იმიტირებული გამოცდა</h3><span class="ds">ტესტები, პასუხები და შედეგები</span></span><i class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></i></summary>
       <div class="body">
         <p>საგამოცდო ტესტები ეროვნულის ფორმატით, შედეგებით.</p>
         <a class="open" href="#gamocda">გამოცდაზე გადასვლა →</a>
       </div>
     </details>
-    <details class="card soon">
-      <summary><span class="ic green"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5c3-1.5 6-1.5 10 1 4-2.5 7-2.5 10-1v14c-3-1.5-6-1.5-10 1-4-2.5-7-2.5-10-1z"/><path d="M12 6v14"/></svg></span><span class="tx"><h3>მასწავლებელთა გამოცდა</h3><span class="ds">საგნობრივი გამოცდის მასალები</span></span><i class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></i></summary>
+    <details class="card">
+      <summary><span class="ic green"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5c3-1.5 6-1.5 10 1 4-2.5 7-2.5 10-1v14c-3-1.5-6-1.5-10 1-4-2.5-7-2.5-10-1z"/><path d="M12 6v14"/></svg></span><span class="tx"><h3>მასწავლებელთა გამოცდა VII–XII</h3><span class="ds">საგნობრივი გამოცდის მასალები</span></span><i class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></i></summary>
       <div class="body">
-        <span class="soonb">მალე</span>
-        <p>მოსამზადებელი ტესტები მასწავლებელთა სასერტიფიკაციო გამოცდისთვის.</p>
+        <p>მოსამზადებელი ტესტები მასწავლებელთა საგნის გამოცდისთვის მათემატიკაში.</p>
+        <a class="open" href="#masw">გამოცდაზე გადასვლა →</a>
       </div>
     </details>
     <details class="card soon">
@@ -211,9 +211,10 @@ document.querySelectorAll('.dir').forEach(function(d){d.addEventListener('click'
   /* ჩაშენებული ბმულები: ახალი ბმულისთვის დაამატე აქ სახელი:'მისამართი' და ბარათში href="#სახელი" */
   var LINKS={
     arena:'https://imedaabuselidze.github.io/arena/',
-    gamocda:'https://imedaabuselidze.github.io/math360/'
+    gamocda:'https://imedaabuselidze.github.io/math360/',
+    masw:'https://imedaabuselidze.github.io/masw/'
   };
-  var TITLES={arena:'არენა',gamocda:'ეროვნულის იმიტირებული გამოცდა','jami15':'ჯამი 15','jami15-dafa':'ჯამი 15 სმარტ დაფა'};
+  var TITLES={arena:'არენა',gamocda:'ეროვნულის იმიტირებული გამოცდა',masw:'მასწავლებელთა გამოცდა VII–XII','jami15':'ჯამი 15','jami15-dafa':'ჯამი 15 სმარტ დაფა'};
   function decode(b){var bin=atob(b.trim()),u=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return new TextDecoder('utf-8').decode(u)}
   function show(){
     var id=location.hash.slice(1),src=id&&document.getElementById('game-'+id),url=id&&LINKS.hasOwnProperty(id)?LINKS[id]:'';
