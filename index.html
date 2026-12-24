@@ -219,11 +219,11 @@ body.playing{overflow:hidden}
         <a class="open" href="#masw">გამოცდაზე გადასვლა →</a>
       </div>
     </details>
-    <details class="card soon">
+    <details class="card">
       <summary><span class="ic gold"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="15" r="6"/><path d="M8 3l2.5 6.5M16 3l-2.5 6.5M8 3h8"/><path d="M12 12.5l.9 1.8 2 .3-1.5 1.4.4 2-1.8-1-1.8 1 .4-2-1.5-1.4 2-.3z"/></svg></span><span class="tx"><h3>ოლიმპიადა</h3><span class="ds">გუნდური და ინდივიდუალური ტურები</span></span><i class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></i></summary>
       <div class="body">
-        <span class="soonb">მალე</span>
         <p>ოლიმპიადური ამოცანები და შეჯიბრი.</p>
+        <a class="open" href="#olimpiada">ოლიმპიადაზე გადასვლა →</a>
       </div>
     </details>
   </div>
@@ -264,10 +264,18 @@ body.playing{overflow:hidden}
         <div class="btns"><a class="open" href="#jami15">📱 ტელეფონის ვერსია →</a><a class="open alt" href="#jami15-dafa">🖥 სმარტ დაფის ვერსია →</a></div>
       </div>
     </details>
-    <!-- წიგნები: Google Drive-ის საქაღალდე — ბარათზე დაჭერით პირდაპირ იხსნება ახალ ჩანართში -->
-    <a class="card linkcard" href="https://drive.google.com/drive/folders/1d-ljjlEVs70wt1LdHMUUHzk--iLHBffS?usp=sharing" target="_blank" rel="noopener">
-      <span class="ic brown"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h5v16H4zM10 4h4v16h-4z"/><path d="M15.5 5.2l3.8-1 3.2 15.5-3.8.9z"/><path d="M4 8h5M10 8h4"/></svg></span><span class="tx"><h3>წიგნები</h3><span class="ds">სახელმძღვანელოები და მასალები Google Drive-ზე</span></span><i class="chev ext" aria-hidden="true">↗</i>
-    </a>
+    <!-- წიგნები: Google Drive-ის ბმული დაშიფრულია კოდით (AES). კოდის შესაცვლელად ბმული თავიდან უნდა დაიშიფროს. -->
+    <details class="card">
+      <summary><span class="ic brown"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h5v16H4zM10 4h4v16h-4z"/><path d="M15.5 5.2l3.8-1 3.2 15.5-3.8.9z"/><path d="M4 8h5M10 8h4"/></svg></span><span class="tx"><h3>წიგნები</h3><span class="ds">სახელმძღვანელოები და მასალები · კოდით</span></span><i class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></i></summary>
+      <div class="body">
+        <p>წიგნები და დამხმარე მასალები Google Drive-ზე. შესასვლელად საჭიროა კოდი.</p>
+        <form class="acc" id="bookAcc" autocomplete="off">
+          <label for="bookCode">🔒 კოდით შესვლა</label>
+          <div class="accrow"><input id="bookCode" type="password" inputmode="numeric" placeholder="კოდი" spellcheck="false"><button type="submit">გახსნა</button></div>
+          <small class="accmsg" role="status"></small>
+        </form>
+      </div>
+    </details>
     <!-- ახალი ბარათისთვის გადააკოპირე <details class="card"> ბლოკი -->
   </div>
 </main>
@@ -299,7 +307,7 @@ document.querySelectorAll('.dir').forEach(function(d){d.addEventListener('click'
 (function(){
   var CODES=['9889'];
   var OPEN={nat:'#nat-th',masw:'#masw-th'};
-  document.querySelectorAll('form.acc').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();
+  document.querySelectorAll('form.acc[data-acc]').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();
     var inp=f.querySelector('input'),v=(inp.value||'').trim().toUpperCase(),m=f.querySelector('.accmsg');
     m.classList.remove('ok','bad');
     if(!v){m.textContent='ჩაწერე წვდომის კოდი.';return}
@@ -308,6 +316,27 @@ document.querySelectorAll('.dir').forEach(function(d){d.addEventListener('click'
       setTimeout(function(){m.textContent='';location.hash=OPEN[k]},600)}
     else{m.textContent='კოდი არასწორია. კოდის მისაღებად დააჭირე „შეკვეთას“.';m.classList.add('bad');inp.select()}
   })});
+})();
+</script>
+<script>
+/* წიგნების კოდი: Drive-ის ბმული ფაილში ღიად არ წერია, კოდით იშიფრება/იხსნება */
+(function(){
+  var SALT='pFSSC4vGNC0lRQcsHYsJzQ==',IV='2cQGfQ9rLNQLkYS2',CT='dz+QRbRnCiBS1yt+q4+GwlWevuGBhK8B/uRAXKMGJZfdPfF4dMb/m4ghzfp4xGAh8pNDbWXuQR70/ix3aQqdB8geXWkrzxROxumJA9kbFjZToFuNwgDO7g4MQhTJZvlEZc6t6w==',IT=250000;
+  var f=document.getElementById('bookAcc');if(!f)return;
+  function u8(x){return Uint8Array.from(atob(x),function(c){return c.charCodeAt(0)})}
+  f.addEventListener('submit',function(e){e.preventDefault();
+    var inp=document.getElementById('bookCode'),m=f.querySelector('.accmsg'),v=(inp.value||'').trim();
+    m.classList.remove('ok','bad');if(!v){m.textContent='ჩაწერე კოდი.';return}
+    var w=window.open('about:blank','_blank');m.textContent='მოწმდება…';
+    var C=window.crypto&&crypto.subtle;if(!C){m.textContent='ეს ბრაუზერი არ უჭერს მხარს.';if(w)w.close();return}
+    C.importKey('raw',new TextEncoder().encode(v),'PBKDF2',false,['deriveKey'])
+     .then(function(k){return C.deriveKey({name:'PBKDF2',salt:u8(SALT),iterations:IT,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['decrypt'])})
+     .then(function(k){return C.decrypt({name:'AES-GCM',iv:u8(IV)},k,u8(CT))})
+     .then(function(buf){var url=new TextDecoder().decode(buf);inp.value='';m.classList.add('ok');
+        if(w){try{w.opener=null}catch(_){}w.location.href=url;m.textContent='✓ გაიხსნა ახალ ჩანართში.'}
+        else{m.innerHTML='✓ კოდი სწორია. <a href="'+url+'" target="_blank" rel="noopener">წიგნების გახსნა ↗</a>'}})
+     .catch(function(){if(w)w.close();m.textContent='კოდი არასწორია.';m.classList.add('bad');inp.select()});
+  });
 })();
 </script>
 <div id="gameView" aria-live="polite"><a id="gameBack" href="#">← Math360</a></div>
@@ -321,10 +350,11 @@ document.querySelectorAll('.dir').forEach(function(d){d.addEventListener('click'
   var LINKS={
     arena:'https://imedaabuselidze.github.io/arena/',
     gamocda:'https://imedaabuselidze.github.io/math360/',
-    masw:'https://imedaabuselidze.github.io/masw/'
+    masw:'https://imedaabuselidze.github.io/masw/',
+    olimpiada:'https://imedaabuselidze.github.io/olimpiada/'
   };
   window.M360LINK=function(id,url){LINKS[id]=url};
-  var TITLES={'nat-th':'თემატური გამოცდა','masw-th':'მასწავლებელთა გამოცდა: თემატური ვარჯიში',arena:'არენა',gamocda:'ეროვნულის იმიტირებული გამოცდა',masw:'მასწავლებელთა გამოცდა VII–XII','jami15':'ჯამი 15','jami15-dafa':'ჯამი 15 სმარტ დაფა'};
+  var TITLES={'nat-th':'თემატური გამოცდა','masw-th':'მასწავლებელთა გამოცდა: თემატური ვარჯიში',arena:'არენა',gamocda:'ეროვნულის იმიტირებული გამოცდა',masw:'მასწავლებელთა გამოცდა VII–XII',olimpiada:'ოლიმპიადა','jami15':'ჯამი 15','jami15-dafa':'ჯამი 15 სმარტ დაფა'};
   function decode(b){var bin=atob(b.trim()),u=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return new TextDecoder('utf-8').decode(u)}
   function show(){
     var id=location.hash.slice(1),src=id&&document.getElementById('game-'+id),url=id&&LINKS.hasOwnProperty(id)?LINKS[id]:'';
